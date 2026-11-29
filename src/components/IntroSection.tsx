@@ -132,11 +132,15 @@ export const IntroSection: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="relative group overflow-hidden border border-white/15 rounded-xl shadow-2xl bg-black">
               <video
-                src="/assets/video/story-architecture.mp4"
+                src="/assets/video/about-dream-home.mp4"
                 autoPlay
                 loop
                 muted
                 playsInline
+                onLoadedMetadata={(event) => {
+                  event.currentTarget.playbackRate = 2;
+                  event.currentTarget.volume = 0;
+                }}
                 className="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105 contrast-105 brightness-100"
               />
               <div className="absolute bottom-5 left-5 right-5 p-4 bg-[#171513]/90 backdrop-blur-md border border-white/15 rounded-lg shadow-2xl">
