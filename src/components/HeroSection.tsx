@@ -1,19 +1,47 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 
 const heroSlides = [
-  { src: "/assets/images/hero-home-solution.webp", title: "From Foundation to Finish" },
   { src: "/assets/gallery/72774.webp", title: "Contemporary Family Home" },
-  { src: "/assets/gallery/72626.webp", title: "Residential Construction" },
-  { src: "/assets/gallery/72588.webp", title: "Modern Glass Residence" },
+  { src: "/assets/gallery/72572.webp", title: "Colonnaded Residence" },
+  { src: "/assets/gallery/72712.webp", title: "Garden-Fronted Villa" },
+  { src: "/assets/gallery/72576.webp", title: "Two-Storey Family Home" },
 ];
 
 export const HeroSection: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState(0);
+  const lastPointer = useRef<{ x: number; y: number; changedAt: number } | null>(null);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch") return;
+
+    const now = Date.now();
+    const previous = lastPointer.current;
+    const current = { x: event.clientX, y: event.clientY, changedAt: now };
+
+    if (!previous) {
+      lastPointer.current = current;
+      return;
+    }
+
+    const distance = Math.hypot(current.x - previous.x, current.y - previous.y);
+    if (distance >= 72 && now - previous.changedAt >= 650) {
+      setActiveSlide((index) => (index + 1) % heroSlides.length);
+      lastPointer.current = current;
+    }
+  };
+
+  const handleTouchExplore = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "touch") return;
+    if ((event.target as HTMLElement).closest("a, button")) return;
+    setActiveSlide((index) => (index + 1) % heroSlides.length);
+  };
 
   return (
     <section
       id="hero"
       className="relative isolate min-h-[100svh] w-full overflow-hidden bg-[#171511] text-white"
+      onPointerMove={handlePointerMove}
+      onPointerUp={handleTouchExplore}
     >
       {heroSlides.map((slide, index) => (
         <img
@@ -56,24 +84,21 @@ export const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-6 right-6 z-20 flex items-center gap-2 md:bottom-8 md:right-12 md:gap-3">
-        <span className="mr-2 hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-white drop-shadow sm:block">
-          {heroSlides[activeSlide].title}
+      <div className="absolute bottom-7 right-6 z-20 flex items-center gap-3 md:bottom-9 md:right-12">
+        <span className="hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-white drop-shadow sm:block">
+          Move your cursor to explore homes
         </span>
-        {heroSlides.map((slide, index) => (
-          <button
-            key={slide.src}
-            type="button"
-            aria-label={`Show ${slide.title}`}
-            aria-pressed={activeSlide === index}
-            onPointerEnter={() => setActiveSlide(index)}
-            onFocus={() => setActiveSlide(index)}
-            onClick={() => setActiveSlide(index)}
-            className={`h-12 w-16 overflow-hidden rounded-md border transition-all duration-300 md:h-14 md:w-20 ${activeSlide === index ? "border-[#D4AF50] ring-2 ring-[#D4AF50]/60" : "border-white/50 opacity-75 hover:opacity-100"}`}
-          >
-            <img src={slide.src} alt="" aria-hidden="true" className="h-full w-full object-cover" />
-          </button>
-        ))}
+        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white drop-shadow sm:hidden">
+          Tap to explore homes
+        </span>
+        <span className="flex gap-1.5" aria-hidden="true">
+          {heroSlides.map((slide, index) => (
+            <span
+              key={slide.src}
+              className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide === index ? "w-7 bg-[#D4AF50]" : "w-1.5 bg-white/70"}`}
+            />
+          ))}
+        </span>
       </div>
     </section>
   );
