@@ -125,9 +125,7 @@ export const SITE_CONFIG = {
       location: "Gated Enclave",
       year: "2024",
       area: "420 m²",
-      image: "/assets/projects/villa_after.jpg",
-      beforeImage: "/assets/projects/villa_before.jpg",
-      compositeImage: "/assets/projects/project_villa_gabled.jpg",
+      image: "/assets/gallery/72778.webp",
       featured: false
     },
     {
@@ -138,9 +136,7 @@ export const SITE_CONFIG = {
       location: "Royal Palms Avenue",
       year: "2025",
       area: "860 m²",
-      image: "/assets/projects/mansion_after.jpg",
-      beforeImage: "/assets/projects/mansion_before.jpg",
-      compositeImage: "/assets/projects/project_luxury_mansion.jpg",
+      image: "/assets/gallery/72572.webp",
       featured: false
     },
     {
@@ -151,9 +147,7 @@ export const SITE_CONFIG = {
       location: "Hillside Enclave",
       year: "2025",
       area: "650 m²",
-      image: "/assets/projects/glassvilla_after.jpg",
-      beforeImage: "/assets/projects/glassvilla_before.jpg",
-      compositeImage: "/assets/projects/project_glass_villa.jpg",
+      image: "/assets/gallery/72588.webp",
       featured: false
     }
   ] as ProjectItem[],

@@ -2,26 +2,21 @@ import React, { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
 const propertyImages = [
-  { src: "/assets/projects/villa_after.jpg", title: "Gabled Heritage Villa" },
-  { src: "/assets/projects/villa_before.jpg", title: "Gabled Heritage Villa · Before" },
-  { src: "/assets/projects/project_villa_gabled.jpg", title: "Gabled Heritage Villa · Design" },
-  { src: "/assets/projects/mansion_after.jpg", title: "Palatial Colonnade Mansion" },
-  { src: "/assets/projects/mansion_before.jpg", title: "Palatial Colonnade Mansion · Before" },
-  { src: "/assets/projects/project_luxury_mansion.jpg", title: "Palatial Colonnade Mansion · Design" },
-  { src: "/assets/projects/glassvilla_after.jpg", title: "Nocturne Glass Villa" },
-  { src: "/assets/projects/glassvilla_before.jpg", title: "Nocturne Glass Villa · Before" },
-  { src: "/assets/projects/project_glass_villa.jpg", title: "Nocturne Glass Villa · Design" },
-  { src: "/assets/images/project-villa-verden.jpg", title: "Villa Verden" },
-  { src: "/assets/images/project-living.jpg", title: "Living Room" },
-  { src: "/assets/images/project-dining.jpg", title: "Dining Room" },
-  { src: "/assets/images/project-bedroom.jpg", title: "Bedroom" },
-  { src: "/assets/images/philosophy-exterior.jpg", title: "Residential Exterior" },
-  { src: "/assets/upcoming/upcoming_residence_facade.jpg", title: "Residence Facade · In Progress" },
-  { src: "/assets/upcoming/upcoming_elevation_work.jpg", title: "Elevation Work · In Progress" },
-  { src: "/assets/upcoming/upcoming_structure_frame.jpg", title: "Structure Frame · In Progress" },
-  { src: "/assets/upcoming/upcoming_apartment_render.jpg", title: "Apartment Residence · Design" },
-  { src: "/assets/upcoming/upcoming_collage.jpg", title: "Residential Work · In Progress" },
-];
+  "72560", "72562", "72564", "72566", "72568", "72570", "72572", "72574", "72576", "72578",
+  "72582", "72586", "72588", "72590", "72592", "72594", "72596", "72598", "72600", "72602",
+  "72604", "72606", "72608", "72610", "72612", "72614", "72616", "72618", "72622", "72624",
+  "72626", "72628", "72630", "72632", "72634", "72636", "72638", "72640", "72642", "72644",
+  "72646", "72648", "72650", "72652", "72654", "72656", "72658", "72660", "72662", "72664",
+  "72666", "72668", "72670", "72672", "72674", "72676", "72678", "72680", "72682", "72684",
+  "72686", "72688", "72690", "72692", "72694", "72696", "72698", "72700", "72702", "72704",
+  "72706", "72708", "72710", "72712", "72714", "72716", "72718", "72720", "72722", "72724",
+  "72726", "72728", "72730", "72732", "72734", "72736", "72738", "72740", "72742", "72744",
+  "72746", "72748", "72750", "72752", "72754", "72756", "72758", "72760", "72762", "72764",
+  "72766", "72768", "72770", "72772", "72774", "72776", "72778", "72780", "72782",
+].map((id, index) => ({
+  src: `/assets/gallery/${id}.webp`,
+  title: `Project Image ${String(index + 1).padStart(2, "0")}`,
+}));
 
 export const GalleryPage: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<(typeof propertyImages)[number] | null>(null);
