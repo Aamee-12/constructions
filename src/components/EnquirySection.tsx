@@ -60,7 +60,7 @@ export const EnquirySection: React.FC = () => {
     return true;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) {
       setFormStatus("error");
@@ -68,10 +68,44 @@ export const EnquirySection: React.FC = () => {
     }
 
     setFormStatus("submitting");
-    // Simulate high-reliability API submission
-    setTimeout(() => {
+    setGeneralError("");
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${SITE_CONFIG.contact.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim(),
+          property_type: formData.propertyType,
+          project_type: projectTypes.find((type) => type.id === selectedType)?.label ?? selectedType,
+          approximate_area: formData.area.trim() || "Not provided",
+          project_location: formData.location.trim(),
+          message: formData.message.trim() || "No additional details provided",
+          _subject: `New website enquiry from ${formData.name.trim()}`,
+          _replyto: formData.email.trim(),
+          _template: "table",
+        }),
+      });
+      const result = await response.json();
+
+      if (!response.ok || String(result.success).toLowerCase() !== "true") {
+        throw new Error(result.message || "The enquiry could not be sent. Please try again.");
+      }
+
       setFormStatus("success");
-    }, 700);
+    } catch (error) {
+      setFormStatus("error");
+      setGeneralError(
+        error instanceof Error
+          ? error.message
+          : `We couldn't send your enquiry. Please email ${SITE_CONFIG.contact.email} directly.`,
+      );
+    }
   };
 
   const handleReset = () => {
@@ -175,7 +209,7 @@ export const EnquirySection: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-[11px] uppercase tracking-[0.26em] text-[#8F6B38] font-bold block mb-2">
-                    Enquiry Recorded
+                    Enquiry Sent
                   </span>
                   <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0A0908] mb-3">
                     Thank You, {formData.name}
@@ -404,7 +438,7 @@ export const EnquirySection: React.FC = () => {
                   >
                     <span>
                       {formStatus === "submitting"
-                        ? "Validating & Submitting..."
+                        ? "Sending Enquiry..."
                         : "SUBMIT PROJECT ENQUIRY"}
                     </span>
                     <ArrowRight className="w-4 h-4" />

@@ -67,7 +67,7 @@ export const SITE_CONFIG = {
 
   // Official Contact Details
   contact: {
-    email: "",
+    email: "hmconstructionandinteriors@gmail.com",
     phone: "9886869147",
     address: "547, 10th main, 2nd Cross Rd, HBR Layout 4th Block, Bengaluru, Karnataka 560043",
     hours: "Monday – Saturday: 09:30 — 19:00",
