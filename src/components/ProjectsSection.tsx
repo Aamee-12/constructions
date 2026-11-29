@@ -16,7 +16,7 @@ export const ProjectsSection: React.FC = () => {
       location: "Bengaluru North",
       year: "2026 Handover",
       area: "580 m²",
-      image: "/assets/upcoming/upcoming_residence_facade.jpg",
+      image: "/assets/gallery/72626.webp",
       featured: true,
     },
     {
@@ -27,7 +27,7 @@ export const ProjectsSection: React.FC = () => {
       location: "East Corridor",
       year: "Q4 2026",
       area: "8,400 m²",
-      image: "/assets/upcoming/upcoming_structure_frame.jpg",
+      image: "/assets/gallery/72590.webp",
       featured: false,
     },
     {
@@ -38,7 +38,7 @@ export const ProjectsSection: React.FC = () => {
       location: "Bengaluru Suburbs",
       year: "2026 - 2027",
       area: "12,500 m²",
-      image: "/assets/upcoming/upcoming_apartment_render.jpg",
+      image: "/assets/gallery/72592.webp",
       featured: false,
     },
     {
@@ -49,7 +49,7 @@ export const ProjectsSection: React.FC = () => {
       location: "Central Enclave",
       year: "Q3 2026 Handover",
       area: "720 m²",
-      image: "/assets/upcoming/upcoming_elevation_work.jpg",
+      image: "/assets/gallery/72600.webp",
       featured: false,
     },
   ];
